@@ -41,6 +41,7 @@ Four separate sessions, maximum control.
    - Use this after the scaffold exists
    - This is not an official Launchpad phase
    - Its purpose is to create the implementation directive backlog that phases 1-4 do not produce on their own
+7. Bonus, once you are shipping: Copy [mission-control.md](./mission-control.md) + `AGENTS.md` + your repo context into AI → Save as `docs/SHIPPING.md` plus new `directives/`
 
 Each phase runs in its own AI session. You manually pass outputs between phases. Best when you want to iterate heavily on individual phases or use different AI models per phase.
 
@@ -175,6 +176,41 @@ Every AI session starts grounded in your architecture and methodology, not impro
 
 ---
 
+## Bonus: Mission Control — Ship Fast Without Breaking Things
+
+Launchpad gets your project off the ground. **Mission Control keeps it flying.**
+
+Once agents are writing most of your code, writing is no longer the hard part. **Trusting** it is. Agents can open ten times more pull requests than you can read, and if every one still needs a human to review it line by line, you are the bottleneck. Mission Control moves that trust from "someone read it" to **evidence and automatic checks**, so your attention goes only where a mistake cannot be undone.
+
+**Prompt:** [mission-control.md](mission-control.md)
+
+It is not a fixed checklist. You give the prompt to your AI along with your repo, and the AI interviews you, audits your repo and git history, picks a maturity level (prototype, live product, or money-and-data-at-stake), and designs a shipping framework sized to your project.
+
+### The ten principles
+
+| # | Principle | In one line |
+|:-:|-----------|-------------|
+| 1 | **Done means proven** | No "done" without evidence: real command output, screenshots, numbers traced to the source |
+| 2 | **Use it like a real person** | A safe local copy of the app with fake data, a page sweep, and saved click-paths |
+| 3 | **The builder never grades itself** | An independent reviewer (another model or a fresh session) as a merge gate with a round cap |
+| 4 | **One-way vs two-way doors** | Checks handle what can be undone; humans or hard blocks guard deletes, emails, payments, publishing |
+| 5 | **Every correction becomes a check** | Turn repeated corrections into lint rules, tests and hooks, not more lines in `AGENTS.md` |
+| 6 | **Checks run without anyone remembering** | CI, merge scripts and agent hooks, so "I forgot to run the tests" is impossible |
+| 7 | **Keep the garden clean** | Agents copy what they see: ban anti-patterns with lint first, then clean up the old ones |
+| 8 | **Parallel agents need isolation** | One branch and working copy per feature, never stage by wildcard, clean up after merge |
+| 9 | **Soak risky releases, and watch them** | One risky change at a time, a soak window with a health watcher, rollback written before merge |
+| 10 | **One version everywhere, and measure** | Same revision on every server; track revert rate, queue time and repeating mistakes |
+
+**Output:** `docs/SHIPPING.md` (your framework), a short **Shipping rules** section for `AGENTS.md`, and new `directives/` that build the missing checks, ordered by value.
+
+### When to use it
+
+- After your first real users arrive, or as soon as several agents work in parallel
+- When reverts, "it worked on my machine" bugs, or the review queue start slowing you down
+- Again every few months: the audit step finds the mistakes that keep coming back
+
+---
+
 ## Project Structure After Setup
 
 ```
@@ -184,6 +220,7 @@ your-project/
 │   ├── PRD.md             # What we're building
 │   ├── ARCH.md            # How it's structured
 │   ├── RESEARCH.md        # Patterns we're following
+│   ├── SHIPPING.md        # How changes ship safely (Mission Control, optional)
 │   ├── plans/             # Implementation plans (created during development)
 │   └── methodology/
 │       ├── implementation-planning.md   # How to decompose tasks
@@ -248,6 +285,8 @@ Point it to AGENTS.md Section 6 (Verification Before Completion). Require it to 
 ## Acknowledgments
 
 The execution methodology in Phase 4 (TDD enforcement, review gates, anti-rationalization rules, systematic debugging, verification-before-completion) is inspired by [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent. Launchpad adapts these patterns into its scaffolding output so users get a rigorous development process out of the box.
+
+Mission Control draws on Lauren Tan's talk [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g) (AI Engineer), the summary [The New Rules of Building With AI](https://www.youtube.com/watch?v=M7DZS0WnrGA) by Nate Herk, and lessons from running an agent-built SaaS in production.
 
 ---
 
